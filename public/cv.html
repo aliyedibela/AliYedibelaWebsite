@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV · Ali Yedibela · Backend Developer</title>
+<meta name="description" content="Ali Yedibela, Backend Developer özgeçmişi">
+<link rel="icon" type="image/x-icon" href="/aylogoguncel.ico">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: #050a1f; }
+  body { min-height: 100vh; font-family: Calibri, Carlito, 'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif; color: #1d1d1f; padding: 96px 16px 48px;
+    background: radial-gradient(60% 50% at 10% 0%, rgba(10,132,255,0.45), transparent 70%), radial-gradient(50% 45% at 95% 100%, rgba(94,92,230,0.4), transparent 70%), #050a1f; background-attachment: fixed; }
+  /* Liquid glass toolbar */
+  .toolbar { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 10; display: flex; gap: 6px; padding: 6px; border-radius: 999px;
+    background: rgba(255,255,255,0.08); -webkit-backdrop-filter: blur(22px) saturate(1.4); backdrop-filter: blur(22px) saturate(1.4);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.3), inset 0 -1px 0 rgba(255,255,255,0.05), inset 0 0 0 1px rgba(255,255,255,0.08), 0 12px 40px rgba(0,0,0,0.35); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; }
+  .tb-btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; color: #fff; text-decoration: none; font-size: 14px; font-weight: 600; white-space: nowrap; transition: background .2s, transform .35s cubic-bezier(.34,1.45,.5,1); }
+  .tb-btn:hover { background: rgba(255,255,255,0.12); transform: scale(1.04); }
+  .tb-btn:active { transform: scale(.96); }
+  .tb-btn.primary { background: #0a84ff; box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 6px 20px rgba(10,132,255,.45); }
+  .tb-btn.primary:hover { background: #2a95ff; }
+  .tb-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  /* Paper */
+  .paper { max-width: 820px; margin: 0 auto; background: #fff; border-radius: 18px; padding: 52px 56px; box-shadow: 0 30px 80px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.08); font-size: 15px; line-height: 1.45; font-variant-ligatures: none; }
+  h1 { font-size: 34px; font-weight: 700; letter-spacing: -0.4px; line-height: 1.1; }
+  .title { font-size: 18px; font-weight: 600; color: #0a5fc2; margin-top: 3px; }
+  .contact { margin-top: 8px; font-size: 14px; color: #3a3a3c; }
+  .contact span + span::before { content: " | "; color: #9a9aa0; }
+  .contact a { color: inherit; text-decoration: none; border-bottom: 1px solid #c9d3e0; }
+  .contact a:hover { color: #0a5fc2; }
+  h2 { font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #0a5fc2; border-bottom: 1px solid #c9d3e0; padding-bottom: 3px; margin: 18px 0 8px; }
+  p { margin-bottom: 4px; }
+  .entry { margin-bottom: 10px; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 14px; flex-wrap: wrap; }
+  .role { font-weight: 700; font-size: 15.5px; }
+  .date { font-size: 13.5px; color: #3a3a3c; white-space: nowrap; }
+  .sub { font-size: 14px; color: #3a3a3c; margin-bottom: 3px; }
+  ul { padding-left: 20px; }
+  li { margin-bottom: 2px; }
+  @media (max-width: 640px) {
+    body { padding: 84px 10px 32px; }
+    .paper { padding: 28px 22px; border-radius: 14px; font-size: 14px; }
+    h1 { font-size: 28px; }
+    .tb-btn { padding: 9px 14px; font-size: 13px; }
+    .contact span { display: block; }
+    .contact span + span::before { content: none; }
+  }
+  @media print {
+    html, body { background: #fff; padding: 0; }
+    .toolbar { display: none; }
+    .paper { box-shadow: none; border-radius: 0; padding: 0; max-width: none; }
+  }
+</style>
+</head>
+<body>
+  <nav class="toolbar" aria-label="CV araçları">
+    <a class="tb-btn" href="/" target="_blank" rel="noopener" title="Siteyi yeni sekmede aç (CV açık kalır)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h13V9.5M10 20v-5h4v5"/></svg>
+      <span>Siteye Dön</span>
+    </a>
+    <a class="tb-btn primary" href="/Ali-Yedibela-CV.pdf" download="Ali-Yedibela-CV.pdf">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
+      <span>PDF İndir</span>
+    </a>
+  </nav>
+  <main class="paper">
+
+  <header>
+    <h1>Ali Yedibela</h1>
+    <div class="title">Backend Developer</div>
+    <div class="contact">
+      <span>Erzurum, Türkiye</span><span>+90 553 371 25 04</span><span><a href="mailto:aliyedibela07@gmail.com" target="_blank" rel="noopener">aliyedibela07@gmail.com</a></span>
+    </div>
+    <div class="contact" style="margin-top:2pt">
+      <span><a href="https://linkedin.com/in/aliyedibela" target="_blank" rel="noopener">linkedin.com/in/aliyedibela</a></span><span><a href="https://github.com/aliyedibela" target="_blank" rel="noopener">github.com/aliyedibela</a></span><span><a href="/" target="_blank" rel="noopener">aliyedibela.com.tr</a></span>
+    </div>
+  </header>
+
+  <h2>Özet</h2>
+  <p>C#, .NET ve ASP.NET Core ile backend sistemleri ve RESTful API'ler geliştiren Bilgisayar Mühendisi. Clean Architecture, CQRS ve MediatR desenleriyle sürdürülebilir, test edilebilir ve uzun vadede yönetilebilir yazılımlar tasarlıyorum. Üniversite sunucularında canlıda olan bir kalite yönetim sistemi ve ticari olarak kullanılan iki ürün geliştirdim.</p>
+
+  <h2>Eğitim</h2>
+  <div class="entry">
+    <div class="row"><span class="role">Yüksek Lisans, Bilgisayar Mühendisliği</span><span class="date">Eylül 2026 – Devam ediyor</span></div>
+    <div class="sub">Erzurum Teknik Üniversitesi</div>
+  </div>
+  <div class="entry">
+    <div class="row"><span class="role">Lisans, Bilgisayar Mühendisliği</span><span class="date">Eylül 2022 – Haziran 2026</span></div>
+    <div class="sub">Erzurum Teknik Üniversitesi | GANO: 3.39 / 4.00</div>
+  </div>
+
+  <h2>Teknik Beceriler</h2>
+  <div class="skills">
+    <p><b>Backend:</b> C#, .NET 8, .NET 9, ASP.NET Core Web API, RESTful API, Entity Framework Core, MediatR, SignalR, JWT</p>
+    <p><b>Mimari:</b> Clean Architecture, Onion Architecture, CQRS, Microservices, MVVM</p>
+    <p><b>Veritabanı:</b> SQL Server, PostgreSQL, MongoDB, Elasticsearch, Redis, Supabase</p>
+    <p><b>DevOps ve Sistem:</b> Git, GitHub Actions, Docker, VMware, Linux</p>
+    <p><b>Arayüz ve Mobil:</b> WPF, React, Flutter</p>
+  </div>
+
+  <h2>İş Deneyimi</h2>
+  <div class="entry">
+    <div class="row"><span class="role">Yazılım Stajyeri</span><span class="date">Haziran 2025 – Eylül 2025</span></div>
+    <div class="sub">NGTech, İstanbul</div>
+    <ul>
+      <li>Ağ cihazlarının entegre çalışmasını ve haberleşmesini sağlayan bir masaüstü uygulaması geliştirdim.</li>
+      <li>VMware sanallaştırma altyapısı ve Linux sunucularda sistem yönetimi görevlerinde yer aldım.</li>
+    </ul>
+  </div>
+
+  <h2>Projeler</h2>
+  <div class="entry">
+    <div class="row"><span class="role">MÜDEK Kalite Yönetim Sistemi</span><span class="date">Erzurum Teknik Üniversitesi</span></div>
+    <div class="sub">Sistem Mimarı ve Backend Developer | .NET 9, CQRS, MediatR | servis.erzurum.edu.tr/mudek</div>
+    <ul>
+      <li>Üniversitenin kalite ve akreditasyon süreçlerini dijitalleştiren otomasyon sistemini .NET 9, CQRS ve MediatR ile sıfırdan geliştirdim.</li>
+      <li>Sistemi Üniversite Rektörü'ne teknik sunumla tanıttım; rektörlük onayıyla resmi üniversite sunucularında canlıya alındı ve aktif olarak kullanılıyor.</li>
+    </ul>
+  </div>
+  <div class="entry">
+    <div class="row"><span class="role">Erzurum Akıllı Şehir Rehberi ve Rota Öneri Motoru</span><span class="date">Bitirme Projesi</span></div>
+    <div class="sub">Full Stack Developer | Flutter, .NET, SignalR, OSRM, Google Places API</div>
+    <ul>
+      <li>OSRM ve Google Places API ile 60'tan fazla otobüs hattının rota ve aktarmalarını milisaniyeler içinde hesaplayan rota öneri algoritması geliştirdim.</li>
+      <li>Flutter ve .NET SignalR ile gerçek zamanlı taksi çağırma ve sürücü eşleştirme mimarisi kurdum.</li>
+      <li>Proje, fakülte bitirme projeleri arasında 4. oldu.</li>
+    </ul>
+  </div>
+  <div class="entry">
+    <div class="row"><span class="role">ESF Yapı ve İnşaat E-Ticaret Platformu</span><span class="date">Canlı Ticari Ürün</span></div>
+    <div class="sub">Full Stack Developer | React, Supabase | esfyapi.tr</div>
+    <ul>
+      <li>Permolit Boya Doğu Anadolu Bayii için B2C e-ticaret platformu ve yönetim paneli geliştirdim; kimlik doğrulama, sipariş takibi ve stok yönetimini Supabase ile entegre edip canlıya aldım.</li>
+    </ul>
+  </div>
+  <div class="entry">
+    <div class="row"><span class="role">StockApp Kurumsal Stok ve Satış Yönetimi</span><span class="date">Canlı Ticari Ürün</span></div>
+    <div class="sub">Yazılım Geliştirici | WPF, ASP.NET Core Web API, SQL Server, MVVM</div>
+    <ul>
+      <li>Barkod okuyucu destekli satış ve stok yönetimi masaüstü uygulamasını Clean Architecture ve MVVM ile sıfırdan geliştirip ticari ürün olarak kullanıma sundum.</li>
+    </ul>
+  </div>
+
+  <h2>Diller</h2>
+  <p>Türkçe (Ana dil), İngilizce</p>
+  </main>
+</body>
+</html>

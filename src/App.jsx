@@ -142,7 +142,7 @@ function Navbar() {
   return (
     <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
       <a href="#hero" className="nav-logo glass" aria-label="Başa dön">
-        <img src="/aylogonew-256.jpeg" alt="Ali Yedibela" className="nav-logo-img" />
+        <img src="/aylogoguncel-256.webp" alt="Ali Yedibela" className="nav-logo-img" />
       </a>
       <ul className="nav-links glass">
         <li className={`nav-lens ${active >= 0 ? "on" : ""}`} style={{ left: lens.left, width: lens.width }} aria-hidden="true" />
@@ -160,7 +160,7 @@ function Navbar() {
 }
 
 
-const ROLES = ['Backend Developer', '.NET Developer', 'Full Stack Developer']
+const ROLES = ['Backend Developer', 'Full Stack Developer']
 
 function Hero() {
   const words = ROLES
@@ -187,12 +187,12 @@ function Hero() {
           Backend geliştirme, .NET ekosistemi ve API tasarımı üzerine çalışıyorum.
         </p>
         <div className="hero-cta">
-          <a href="#projeler" className="btn-primary">Projeleri Gör</a>
-          <a href="#iletisim" className="btn-outline glass">İletişime Geç</a>
-          <a href="/Ali-Yedibela-CV.pdf" target="_blank" rel="noopener" className="btn-outline btn-cv glass">
+          <a href="/cv.html" target="_blank" rel="noopener" className="btn-primary btn-cv">
             <svg className="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6v18h12V7l-4-4Zm0 0v4h4M9 13h6M9 17h6M9 9h2" /></svg>
             <span>CV'yi Görüntüle</span>
           </a>
+          <a href="#projeler" className="btn-outline glass">Projeleri Gör</a>
+          <a href="#iletisim" className="btn-outline glass">İletişime Geç</a>
         </div>
       </div>
       <div className="hero-scroll" aria-hidden="true"><div className="scroll-line" /><span>scroll</span></div>
@@ -207,25 +207,28 @@ const SKILLS = [
     group: 'Backend',
     desc: 'API, iş mantığı ve servis mimarisi',
     items: [
-      { name: '.NET',         src: `${BASE}/dotnetcore/dotnetcore-original.svg` },
-      { name: 'C#',           src: `${BASE}/csharp/csharp-original.svg` },
-      { name: 'ASP.NET Core', src: `${BASE}/dotnetcore/dotnetcore-original.svg` },
+      { name: 'C#',            src: `${BASE}/csharp/csharp-original.svg` },
+      { name: '.NET',          src: `${BASE}/dotnetcore/dotnetcore-original.svg` },
     ],
   },
   {
     group: 'Veritabanı',
-    desc: 'İlişkisel ve doküman tabanlı veri',
+    desc: 'İlişkisel, doküman, arama ve önbellek',
     items: [
-      { name: 'SQL Server',   src: `${BASE}/microsoftsqlserver/microsoftsqlserver-plain.svg` },
-      { name: 'PostgreSQL',   src: `${BASE}/postgresql/postgresql-original.svg` },
-      { name: 'MongoDB',      src: `${BASE}/mongodb/mongodb-original.svg` },
+      { name: 'SQL Server',    src: `${BASE}/microsoftsqlserver/microsoftsqlserver-plain.svg` },
+      { name: 'PostgreSQL',    src: `${BASE}/postgresql/postgresql-original.svg` },
+      { name: 'MongoDB',       src: `${BASE}/mongodb/mongodb-original.svg` },
+      { name: 'Elasticsearch', src: `${BASE}/elasticsearch/elasticsearch-original.svg` },
+      { name: 'Redis',         src: `${BASE}/redis/redis-original.svg` },
     ],
   },
   {
-    group: 'Araçlar',
-    desc: 'Versiyon kontrolü',
+    group: 'Araçlar ve Altyapı',
+    desc: 'Versiyon kontrolü, container ve sunucu',
     items: [
-      { name: 'Git',          src: `${BASE}/git/git-original.svg` },
+      { name: 'Git',           src: `${BASE}/git/git-original.svg` },
+      { name: 'Docker',        src: `${BASE}/docker/docker-original.svg` },
+      { name: 'Linux',         src: `${BASE}/linux/linux-original.svg` },
     ],
   },
 ]
@@ -539,7 +542,7 @@ function Footer() {
     <footer className="footer">
       <div className="footer-line" />
       <div className="footer-inner">
-        <img src="/aylogonew-256.jpeg" alt="Ali Yedibela" className="footer-logo-img" />
+        <img src="/aylogoguncel-256.webp" alt="Ali Yedibela" className="footer-logo-img" />
         <p>© {new Date().getFullYear()} Ali Yedibela — Tüm hakları saklıdır.</p>
         <p className="footer-note">Erzurum Teknik Üniversitesi</p>
       </div>
