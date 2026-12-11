@@ -97,9 +97,11 @@ const ICONS = {
   case: <path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16" />,
   layers: <path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5" />,
   mail: <path d="M3 6h18v12H3zM3 7l9 6 9-6" />,
+  cap: <path d="m12 4 10 5-10 5L2 9l10-5Zm-6 7.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5M22 9v6" />,
 }
 const NAV_LINKS = [
   { label: 'Hakkımda', id: 'hakkimda', icon: 'user' },
+  { label: 'Eğitim', id: 'egitim', icon: 'cap' },
   { label: 'Çalışmalarım', id: 'calismalarim', icon: 'case' },
   { label: 'Projeler', id: 'projeler', icon: 'layers' },
   { label: 'İletişim', id: 'iletisim', icon: 'mail' },
@@ -181,7 +183,7 @@ function Hero() {
           <span className={`role-text ${visible ? 'visible' : 'hidden'}`}>{words[idx]}</span>
         </div>
         <p className="hero-sub">
-          Erzurum Teknik Üniversitesi · Bilgisayar Mühendisliği · Son Sınıf<br />
+          Erzurum Teknik Üniversitesi · Bilgisayar Mühendisliği · Yüksek Lisans<br />
           Backend geliştirme, .NET ekosistemi ve API tasarımı üzerine çalışıyorum.
         </p>
         <div className="hero-cta">
@@ -196,33 +198,106 @@ function Hero() {
 
 
 const BASE = 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons'
-const TECH = [
-  { name: '.NET',         src: `${BASE}/dotnetcore/dotnetcore-original.svg` },
-  { name: 'C#',           src: `${BASE}/csharp/csharp-original.svg` },
-  { name: 'ASP.NET Core', src: `${BASE}/dotnetcore/dotnetcore-original.svg` },
-  { name: 'React',        src: `${BASE}/react/react-original.svg` },
-  { name: 'JavaScript',   src: `${BASE}/javascript/javascript-original.svg` },
-  { name: 'SQL Server',   src: `${BASE}/microsoftsqlserver/microsoftsqlserver-plain.svg` },
-  { name: 'PostgreSQL',   src: `${BASE}/postgresql/postgresql-original.svg` },
-  { name: 'Redis',        src: `${BASE}/redis/redis-original.svg` },
-  { name: 'Docker',       src: `${BASE}/docker/docker-original.svg` },
-  { name: 'Git',          src: `${BASE}/git/git-original.svg` },
-  { name: 'Linux',        src: `${BASE}/linux/linux-original.svg` },
-  { name: 'Flutter',      src: `${BASE}/flutter/flutter-original.svg` },
+const SKILLS = [
+  {
+    group: 'Backend',
+    desc: 'API, iş mantığı ve servis mimarisi',
+    items: [
+      { name: '.NET',         src: `${BASE}/dotnetcore/dotnetcore-original.svg` },
+      { name: 'C#',           src: `${BASE}/csharp/csharp-original.svg` },
+      { name: 'ASP.NET Core', src: `${BASE}/dotnetcore/dotnetcore-original.svg` },
+    ],
+  },
+  {
+    group: 'Veritabanı',
+    desc: 'İlişkisel ve doküman tabanlı veri',
+    items: [
+      { name: 'SQL Server',   src: `${BASE}/microsoftsqlserver/microsoftsqlserver-plain.svg` },
+      { name: 'PostgreSQL',   src: `${BASE}/postgresql/postgresql-original.svg` },
+      { name: 'MongoDB',      src: `${BASE}/mongodb/mongodb-original.svg` },
+    ],
+  },
+  {
+    group: 'Araçlar',
+    desc: 'Versiyon kontrolü',
+    items: [
+      { name: 'Git',          src: `${BASE}/git/git-original.svg` },
+    ],
+  },
 ]
-function TechStack() {
+function Skills() {
   return (
-    <section className="techstack">
-      <div className="ts-inner">
-        <div className="section-tag">Teknolojiler</div>
-        <div className="tech-grid">
-          {TECH.map(t => (
-            <div className="tech-pill glass" key={t.name} data-hover="true">
-              <img src={t.src} alt={t.name} className="tech-logo" width="18" height="18" />
-              <span className="tech-name">{t.name}</span>
+    <section className="skills" id="yetenekler">
+      <div className="skills-inner">
+        <div className="section-tag">02 — Yetenekler</div>
+        <h2 className="section-title">Yetenekler</h2>
+        <div className="skills-grid">
+          {SKILLS.map(g => (
+            <div className="skill-card glass" key={g.group}>
+              <div className="skill-head">
+                <h3 className="skill-group">{g.group}</h3>
+                <p className="skill-desc">{g.desc}</p>
+              </div>
+              <div className="tech-grid">
+                {g.items.map(t => (
+                  <div className="tech-pill glass" key={t.name} data-hover="true">
+                    <img src={t.src} alt="" className="tech-logo" width="18" height="18" />
+                    <span className="tech-name">{t.name}</span>
+                  </div>
+                ))}
+              </div>
             </div>
           ))}
         </div>
+      </div>
+    </section>
+  )
+}
+
+
+const EDUCATION = [
+  {
+    degree: 'Yüksek Lisans',
+    field: 'Bilgisayar Mühendisliği',
+    school: 'Erzurum Teknik Üniversitesi',
+    period: 'Eylül 2026 — Günümüz',
+    status: 'Devam ediyor',
+    current: true,
+  },
+  {
+    degree: 'Lisans',
+    field: 'Bilgisayar Mühendisliği',
+    school: 'Erzurum Teknik Üniversitesi',
+    period: 'Mezuniyet · 2026',
+    status: 'Mezun',
+    gpa: '3.39 / 4.00',
+  },
+]
+function Education() {
+  return (
+    <section className="education" id="egitim">
+      <div className="education-inner">
+        <div className="section-tag">03 — Eğitim</div>
+        <h2 className="section-title">Eğitim</h2>
+        <ol className="edu-timeline">
+          {EDUCATION.map(e => (
+            <li className="edu-item" key={e.degree}>
+              <span className={`edu-node ${e.current ? 'current' : ''}`} aria-hidden="true" />
+              <div className="edu-card glass">
+                <div className="edu-top">
+                  <span className="edu-degree">{e.degree}</span>
+                  <span className={`edu-status ${e.current ? 'current' : ''}`}>{e.current && <span className="dot-pulse" />}{e.status}</span>
+                </div>
+                <h3 className="edu-field">{e.field}</h3>
+                <p className="edu-school">{e.school}</p>
+                <div className="edu-meta">
+                  <span className="edu-period">{e.period}</span>
+                  {e.gpa && <span className="edu-gpa">GANO <strong>{e.gpa}</strong></span>}
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   )
@@ -237,8 +312,8 @@ function About() {
         <div className="about-grid">
           <div className="about-text">
             <h2 className="section-title">Ali Yedibela</h2>
-            <p>Erzurum Teknik Üniversitesi Bilgisayar Mühendisliği son sınıf öğrencisiyim. Backend geliştirme alanında çalışıyorum. .NET ekosistemi, veritabanı yönetimi ve API tasarımı üzerine odaklanıyorum.</p>
-            <p>Ölçeklenebilir ve bakımı kolay sistemler yazmak temel önceliğim. Şu an mezuniyet projem üzerinde çalışıyorum.</p>
+            <p>Erzurum Teknik Üniversitesi Bilgisayar Mühendisliği bölümünden 3.39 ortalamayla mezun oldum ve aynı üniversitede yüksek lisansıma devam ediyorum. Backend geliştirme alanında çalışıyorum. .NET ekosistemi, veritabanı yönetimi ve API tasarımı üzerine odaklanıyorum.</p>
+            <p>Ölçeklenebilir ve bakımı kolay sistemler yazmak temel önceliğim.</p>
           </div>
           <div className="about-highlights">
             <div className="highlight-item glass"><span className="hl-icon">⬡</span><div><span className="hl-title">Backend & API</span><span className="hl-desc">.NET 8, ASP.NET Core, REST, CQRS</span></div></div>
@@ -348,7 +423,7 @@ function Works() {
   return (
     <section className="works" id="calismalarim">
       <div className="works-inner">
-        <div className="section-tag">02 — Çalışmalarım</div>
+        <div className="section-tag">04 — Çalışmalarım</div>
         <h2 className="section-title">Ticari Ürünler</h2>
         <p className="works-sub">Gerçek iş süreçleri için geliştirilmiş, sahaya çıkmış yazılım ürünleri.</p>
         <div className="works-list">
@@ -428,7 +503,7 @@ function Projects() {
   return (
     <section className="projects" id="projeler">
       <div className="projects-inner">
-        <div className="section-tag">03 — Projeler</div>
+        <div className="section-tag">05 — Projeler</div>
         <h2 className="section-title">Projeler</h2>
         <div className="projects-list">
           {PROJECTS.map((p, i) => <ProjectCard project={p} index={i} key={p.id} />)}
@@ -442,7 +517,7 @@ function Contact() {
   return (
     <section className="contact" id="iletisim">
       <div className="contact-inner">
-        <div className="section-tag">04 — İletişim</div>
+        <div className="section-tag">06 — İletişim</div>
         <h2 className="section-title">İletişim</h2>
         <p className="contact-sub">Aşağıdaki kanallardan ulaşabilirsiniz.</p>
         <div className="contact-cards">
@@ -485,8 +560,9 @@ export default function App() {
       <Navbar />
       <main>
         <Hero />
-        <TechStack />
         <About />
+        <Skills />
+        <Education />
         <Works />
         <Projects />
         <Contact />
