@@ -55,7 +55,7 @@
 </head>
 <body>
   <nav class="toolbar" aria-label="CV araçları">
-    <a class="tb-btn" href="/" target="_blank" rel="noopener" title="Siteyi yeni sekmede aç (CV açık kalır)">
+    <a class="tb-btn" id="back-to-site" href="/" title="Siteye geri dön">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h13V9.5M10 20v-5h4v5"/></svg>
       <span>Siteye Dön</span>
     </a>
@@ -145,5 +145,12 @@
   <h2>Diller</h2>
   <p>Türkçe (Ana dil), İngilizce</p>
   </main>
+  <script>
+    // "Siteye Dön" works like the browser back button when the CV was opened from the site
+    document.getElementById('back-to-site').addEventListener('click', function (e) {
+      var fromSite = document.referrer && new URL(document.referrer).origin === location.origin
+      if (fromSite && history.length > 1) { e.preventDefault(); history.back() }
+    })
+  </script>
 </body>
 </html>

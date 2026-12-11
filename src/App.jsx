@@ -187,7 +187,7 @@ function Hero() {
           Backend geliştirme, .NET ekosistemi ve API tasarımı üzerine çalışıyorum.
         </p>
         <div className="hero-cta">
-          <a href="/cv.html" target="_blank" rel="noopener" className="btn-primary btn-cv">
+          <a href="/cv.html" className="btn-primary btn-cv">
             <svg className="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6v18h12V7l-4-4Zm0 0v4h4M9 13h6M9 17h6M9 9h2" /></svg>
             <span>CV'yi Görüntüle</span>
           </a>
