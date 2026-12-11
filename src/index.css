@@ -7,18 +7,40 @@
 }
 
 :root {
-  --navy: #060d2b;
+  --navy: #050a1f;
   --blue-deep: #0e2057;
   --blue-mid: #1a3a8f;
-  --blue-bright: #2563eb;
-  --blue-light: #60a5fa;
-  --blue-glow: #93c5fd;
+  --blue-bright: #0a84ff;
+  --blue-light: #64b5ff;
+  --blue-glow: #a9d4ff;
   --white: #ffffff;
   --off-white: #f0f6ff;
-  --gray-soft: #c8d9f5;
-  --gray-dim: #8fadd8;
-  --font-display: 'Plus Jakarta Sans', sans-serif;
-  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --gray-soft: #c9d6ee;
+  --gray-dim: #8fa3c8;
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+
+  /* Liquid Glass tokens, adapted from liquid_glass_widgets ios27Dark:
+     glassColor 0x1FFFFFFF, saturation 1.4, rimLight 1.15, bodyShade 0.28 */
+  --glass-tint: rgba(255, 255, 255, 0.075);
+  --glass-tint-hover: rgba(255, 255, 255, 0.12);
+  --glass-tint-strong: rgba(255, 255, 255, 0.14);
+  --glass-filter: blur(22px) saturate(1.4);
+  --glass-rim:
+    inset 0 1px 0 rgba(255, 255, 255, 0.30),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.05),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+    inset 0 -18px 30px -24px rgba(0, 0, 0, 0.35);
+  --glass-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+  --glass-spec: linear-gradient(150deg,
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(255, 255, 255, 0.10) 22%,
+    rgba(255, 255, 255, 0) 45%,
+    rgba(255, 255, 255, 0) 70%,
+    rgba(255, 255, 255, 0.22) 100%);
+  --capsule: 999px;
+  --radius-card: 26px;
+  --spring: cubic-bezier(0.34, 1.45, 0.5, 1);
 }
 
 html {
@@ -31,20 +53,34 @@ body {
   font-family: var(--font-body);
   overflow-x: hidden;
   cursor: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (pointer: coarse) {
+  body { cursor: auto; }
 }
 
 ::-webkit-scrollbar {
-  width: 5px;
+  width: 6px;
 }
 ::-webkit-scrollbar-track {
   background: var(--navy);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--blue-mid);
+  background: rgba(255, 255, 255, 0.18);
   border-radius: 10px;
 }
 
 ::selection {
   background: var(--blue-bright);
   color: white;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

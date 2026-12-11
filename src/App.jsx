@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useCallback } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, useCallback } from 'react'
 import './App.css'
 
 
@@ -30,14 +30,14 @@ function Lightbox({ screenshots, startIndex, onClose }) {
 
   return (
     <div className="lightbox-overlay" onClick={onClose}>
-      <button className="lb-close" onClick={onClose} aria-label="Kapat">✕</button>
-      <button className="lb-arrow lb-prev" onClick={(e) => { e.stopPropagation(); prev() }}>‹</button>
+      <button className="lb-close glass" onClick={onClose} aria-label="Kapat">✕</button>
+      <button className="lb-arrow lb-prev glass" aria-label="Önceki" onClick={(e) => { e.stopPropagation(); prev() }}>‹</button>
       <div className="lb-img-wrap" onClick={(e) => e.stopPropagation()} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
         <img src={screenshots[current]} alt={`Ekran ${current + 1}`} className="lb-img" />
-        <div className="lb-counter">{current + 1} / {screenshots.length}</div>
+        <div className="lb-counter glass">{current + 1} / {screenshots.length}</div>
       </div>
-      <button className="lb-arrow lb-next" onClick={(e) => { e.stopPropagation(); next() }}>›</button>
-      <div className="lb-thumbs">
+      <button className="lb-arrow lb-next glass" aria-label="Sonraki" onClick={(e) => { e.stopPropagation(); next() }}>›</button>
+      <div className="lb-thumbs glass">
         {screenshots.map((src, i) => (
           <button key={i} className={`lb-thumb ${i === current ? 'active' : ''}`} onClick={(e) => { e.stopPropagation(); setCurrent(i) }}>
             <img src={src} alt={`Küçük ${i + 1}`} />
@@ -66,83 +66,118 @@ function Cursor() {
   const dot = useRef(null)
   const ring = useRef(null)
   useEffect(() => {
-    let mx = 0, my = 0, rx = 0, ry = 0
+    let mx = -100, my = -100, rx = -100, ry = -100
     const move = (e) => { mx = e.clientX; my = e.clientY }
+    const over = (e) => {
+      const hit = e.target.closest?.('a, button, [data-hover]')
+      ring.current?.classList.toggle('hovered', !!hit)
+    }
     window.addEventListener('mousemove', move)
+    window.addEventListener('mouseover', over)
     let raf
     const animate = () => {
-      rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12
+      rx += (mx - rx) * 0.16; ry += (my - ry) * 0.16
       if (dot.current) dot.current.style.transform = `translate(${mx - 4}px, ${my - 4}px)`
-      if (ring.current) ring.current.style.transform = `translate(${rx - 18}px, ${ry - 18}px)`
+      if (ring.current) ring.current.style.transform = `translate(${rx}px, ${ry}px) translate(-50%, -50%)`
       raf = requestAnimationFrame(animate)
     }
     animate()
-    const grow = () => ring.current?.classList.add('hovered')
-    const shrink = () => ring.current?.classList.remove('hovered')
-    document.querySelectorAll('a, button, [data-hover]').forEach(el => {
-      el.addEventListener('mouseenter', grow); el.addEventListener('mouseleave', shrink)
-    })
-    return () => { window.removeEventListener('mousemove', move); cancelAnimationFrame(raf) }
+    return () => {
+      window.removeEventListener('mousemove', move)
+      window.removeEventListener('mouseover', over)
+      cancelAnimationFrame(raf)
+    }
   }, [])
   return (<><div className="cursor-dot" ref={dot} /><div className="cursor-ring" ref={ring} /></>)
 }
 
 
+const ICONS = {
+  user: <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0" />,
+  case: <path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16" />,
+  layers: <path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5" />,
+  mail: <path d="M3 6h18v12H3zM3 7l9 6 9-6" />,
+}
+const NAV_LINKS = [
+  { label: 'Hakkımda', id: 'hakkimda', icon: 'user' },
+  { label: 'Çalışmalarım', id: 'calismalarim', icon: 'case' },
+  { label: 'Projeler', id: 'projeler', icon: 'layers' },
+  { label: 'İletişim', id: 'iletisim', icon: 'mail' },
+]
+
 function Navbar() {
   const [scrolled, setScrolled] = useState(false)
-  const [menuOpen, setMenuOpen] = useState(false)
+  const [active, setActive] = useState(-1)
+  const [lens, setLens] = useState({ left: 0, width: 0 })
+  const linkRefs = useRef([])
+
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40)
-    window.addEventListener('scroll', onScroll)
+    const onScroll = () => {
+      setScrolled(window.scrollY > 40)
+      const probe = window.innerHeight * 0.4
+      let current = -1
+      NAV_LINKS.forEach((l, i) => {
+        const el = document.getElementById(l.id)
+        if (el && el.getBoundingClientRect().top <= probe) current = i
+      })
+      setActive(current)
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
-  const links = [
-    { label: 'Hakkımda', href: '#hakkimda' },
-    { label: 'Çalışmalarım', href: '#calismalarim' },
-    { label: 'Projeler', href: '#projeler' },
-    { label: 'İletişim', href: '#iletisim' },
-  ]
+
+  useLayoutEffect(() => {
+    const measure = () => {
+      const el = linkRefs.current[active]
+      if (el) setLens({ left: el.offsetLeft, width: el.offsetWidth })
+    }
+    measure()
+    window.addEventListener('resize', measure)
+    return () => window.removeEventListener('resize', measure)
+  }, [active])
+
   return (
     <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
-      <div className="nav-logo">
-        <img src="/aylogo.png" alt="Ali Yedibela" className="nav-logo-img" />
-      </div>
-      <ul className={`nav-links ${menuOpen ? 'open' : ''}`}>
-        {links.map(l => (
-          <li key={l.label}><a href={l.href} onClick={() => setMenuOpen(false)}>{l.label}</a></li>
+      <a href="#hero" className="nav-logo glass" aria-label="Başa dön">
+        <img src="/aylogonew-256.jpeg" alt="Ali Yedibela" className="nav-logo-img" />
+      </a>
+      <ul className="nav-links glass">
+        <li className={`nav-lens ${active >= 0 ? "on" : ""}`} style={{ left: lens.left, width: lens.width }} aria-hidden="true" />
+        {NAV_LINKS.map((l, i) => (
+          <li key={l.id} ref={el => { linkRefs.current[i] = el }}>
+            <a href={`#${l.id}`} className={i === active ? 'active' : ''}>
+              <svg className="nav-icon" viewBox="0 0 24 24" aria-hidden="true">{ICONS[l.icon]}</svg>
+              <span>{l.label}</span>
+            </a>
+          </li>
         ))}
       </ul>
-      <button className="hamburger" onClick={() => setMenuOpen(!menuOpen)} aria-label="menu">
-        <span className={`bar ${menuOpen ? 'b1' : ''}`} />
-        <span className={`bar ${menuOpen ? 'b2' : ''}`} />
-        <span className={`bar ${menuOpen ? 'b3' : ''}`} />
-      </button>
     </nav>
   )
 }
 
 
+const ROLES = ['Backend Developer', '.NET Developer', 'Full Stack Developer']
+
 function Hero() {
-  const words = ['Backend Developer', '.NET Developer', 'Full Stack Developer']
+  const words = ROLES
   const [idx, setIdx] = useState(0)
   const [visible, setVisible] = useState(true)
   useEffect(() => {
+    let swap
     const cycle = setInterval(() => {
       setVisible(false)
-      setTimeout(() => { setIdx(i => (i + 1) % words.length); setVisible(true) }, 400)
+      swap = setTimeout(() => { setIdx(i => (i + 1) % ROLES.length); setVisible(true) }, 400)
     }, 2800)
-    return () => clearInterval(cycle)
+    return () => { clearInterval(cycle); clearTimeout(swap) }
   }, [])
   return (
     <section className="hero" id="hero">
-      <div className="hero-bg">
-        <div className="grid-lines" />
-        <div className="orb orb1" /><div className="orb orb2" /><div className="orb orb3" />
-      </div>
       <div className="hero-content">
-        <p className="hero-eyebrow"><span className="dot-pulse" /> Merhaba, ben</p>
+        <p className="hero-eyebrow glass"><span className="dot-pulse" /> Merhaba, ben</p>
         <h1 className="hero-name">Ali<br /><span className="name-outline">Yedibela</span></h1>
-        <div className="hero-role">
+        <div className="hero-role glass">
           <span className={`role-text ${visible ? 'visible' : 'hidden'}`}>{words[idx]}</span>
         </div>
         <p className="hero-sub">
@@ -151,10 +186,10 @@ function Hero() {
         </p>
         <div className="hero-cta">
           <a href="#projeler" className="btn-primary">Projeleri Gör</a>
-          <a href="#iletisim" className="btn-outline">İletişime Geç</a>
+          <a href="#iletisim" className="btn-outline glass">İletişime Geç</a>
         </div>
       </div>
-      <div className="hero-scroll"><div className="scroll-line" /><span>scroll</span></div>
+      <div className="hero-scroll" aria-hidden="true"><div className="scroll-line" /><span>scroll</span></div>
     </section>
   )
 }
@@ -182,7 +217,7 @@ function TechStack() {
         <div className="section-tag">Teknolojiler</div>
         <div className="tech-grid">
           {TECH.map(t => (
-            <div className="tech-pill" key={t.name} data-hover="true">
+            <div className="tech-pill glass" key={t.name} data-hover="true">
               <img src={t.src} alt={t.name} className="tech-logo" width="18" height="18" />
               <span className="tech-name">{t.name}</span>
             </div>
@@ -206,10 +241,10 @@ function About() {
             <p>Ölçeklenebilir ve bakımı kolay sistemler yazmak temel önceliğim. Şu an mezuniyet projem üzerinde çalışıyorum.</p>
           </div>
           <div className="about-highlights">
-            <div className="highlight-item"><span className="hl-icon">⬡</span><div><span className="hl-title">Backend & API</span><span className="hl-desc">.NET 8, ASP.NET Core, REST, CQRS</span></div></div>
-            <div className="highlight-item"><span className="hl-icon">⬡</span><div><span className="hl-title">Veritabanı</span><span className="hl-desc">SQL Server, PostgreSQL, MongoDB, Redis</span></div></div>
-            <div className="highlight-item"><span className="hl-icon">⬡</span><div><span className="hl-title">Mimari</span><span className="hl-desc">Clean Architecture, Microservices, MVVM</span></div></div>
-            <div className="highlight-item"><span className="hl-icon">⬡</span><div><span className="hl-title">Frontend & Mobil</span><span className="hl-desc">React, Next.js, Flutter, WPF</span></div></div>
+            <div className="highlight-item glass"><span className="hl-icon">⬡</span><div><span className="hl-title">Backend & API</span><span className="hl-desc">.NET 8, ASP.NET Core, REST, CQRS</span></div></div>
+            <div className="highlight-item glass"><span className="hl-icon">⬡</span><div><span className="hl-title">Veritabanı</span><span className="hl-desc">SQL Server, PostgreSQL, MongoDB, Redis</span></div></div>
+            <div className="highlight-item glass"><span className="hl-icon">⬡</span><div><span className="hl-title">Mimari</span><span className="hl-desc">Clean Architecture, Microservices, MVVM</span></div></div>
+            <div className="highlight-item glass"><span className="hl-icon">⬡</span><div><span className="hl-title">Frontend & Mobil</span><span className="hl-desc">React, Next.js, Flutter, WPF</span></div></div>
           </div>
         </div>
       </div>
@@ -270,19 +305,18 @@ function WorkCard({ work, index }) {
     <>
       {lightbox !== null && <Lightbox screenshots={work.screenshots} startIndex={lightbox} onClose={() => setLightbox(null)} />}
       <div className={`work-card ${visible ? 'in-view' : ''} ${isEven ? 'reverse' : ''}`} ref={ref} style={{ transitionDelay: `${index * 0.1}s` }}>
-        <div className="work-media">
+        <div className="work-media glass">
           <div className="work-img-wrap" onClick={() => setLightbox(activeImg)} title="Büyütmek için tıkla" {...swipe}>
             <div className="work-badge">{work.badge}</div>
-            <div className="work-zoom-hint">🔍 Tıkla</div>
+            <div className="work-zoom-hint glass">🔍 Tıkla</div>
 
-            <button className="img-arrow img-arrow-prev" onClick={(e) => { e.stopPropagation(); prev() }} aria-label="Önceki">‹</button>
+            <button className="img-arrow img-arrow-prev glass" onClick={(e) => { e.stopPropagation(); prev() }} aria-label="Önceki">‹</button>
 
-            <button className="img-arrow img-arrow-next" onClick={(e) => { e.stopPropagation(); next() }} aria-label="Sonraki">›</button>
+            <button className="img-arrow img-arrow-next glass" onClick={(e) => { e.stopPropagation(); next() }} aria-label="Sonraki">›</button>
             {work.screenshots.map((src, i) => (
               <img key={src} src={src} alt={`${work.title} ekran ${i + 1}`} className={`work-img ${i === activeImg ? 'active' : ''}`} />
             ))}
-            <div className="work-img-placeholder"><span>public/work{work.id}ss1.png</span></div>
-            <div className="work-img-dots" onClick={e => e.stopPropagation()}>
+            <div className="work-img-dots glass" onClick={e => e.stopPropagation()}>
               {work.screenshots.map((_, i) => (
                 <button key={i} className={`work-dot ${i === activeImg ? 'active' : ''}`} onClick={() => setActiveImg(i)} aria-label={`Görsel ${i + 1}`} />
               ))}
@@ -302,7 +336,7 @@ function WorkCard({ work, index }) {
           </div>
           <div className="work-cta">
             <a href="#iletisim" className="btn-primary">Bilgi Al</a>
-            {work.link && <a href={work.link} target="_blank" rel="noreferrer" className="btn-outline">Siteyi Gör →</a>}
+            {work.link && <a href={work.link} target="_blank" rel="noreferrer" className="btn-outline glass">Siteyi Gör →</a>}
           </div>
         </div>
       </div>
@@ -356,15 +390,14 @@ function ProjectCard({ project, index }) {
     <>
       {lightbox !== null && <Lightbox screenshots={project.screenshots} startIndex={lightbox} onClose={() => setLightbox(null)} />}
       <article className={`project-card ${visible ? 'in-view' : ''}`} ref={cardRef} style={{ transitionDelay: `${index * 0.08}s` }}>
-        <div className="project-media">
+        <div className="project-media glass">
           <div className="project-img-wrap" onClick={() => setLightbox(activeImg)} title="Büyütmek için tıkla" {...swipe}>
-            <div className="work-zoom-hint">🔍 Tıkla</div>
-            <button className="img-arrow img-arrow-prev" onClick={(e) => { e.stopPropagation(); prev() }} aria-label="Önceki">‹</button>
-            <button className="img-arrow img-arrow-next" onClick={(e) => { e.stopPropagation(); next() }} aria-label="Sonraki">›</button>
+            <div className="work-zoom-hint glass">🔍 Tıkla</div>
+            <button className="img-arrow img-arrow-prev glass" onClick={(e) => { e.stopPropagation(); prev() }} aria-label="Önceki">‹</button>
+            <button className="img-arrow img-arrow-next glass" onClick={(e) => { e.stopPropagation(); next() }} aria-label="Sonraki">›</button>
             {project.screenshots.map((src, i) => (
               <img key={src} src={src} alt={`${project.title} ss${i + 1}`} className={`project-img ${i === activeImg ? 'active' : ''}`} />
             ))}
-            <div className="project-img-placeholder"><span>public/app{project.id}ss1.png</span></div>
           </div>
           <div className="project-thumbs">
             {project.screenshots.map((_, i) => (
@@ -375,7 +408,7 @@ function ProjectCard({ project, index }) {
         <div className="project-info">
           <div className="project-meta">
             <span className="project-num">0{project.id}</span>
-            <span className="project-tag">{project.tag}</span>
+            <span className="project-tag glass">{project.tag}</span>
           </div>
           <h3 className="project-title">{project.title}</h3>
           <p className="project-desc">{project.desc}</p>
@@ -413,13 +446,13 @@ function Contact() {
         <h2 className="section-title">İletişim</h2>
         <p className="contact-sub">Aşağıdaki kanallardan ulaşabilirsiniz.</p>
         <div className="contact-cards">
-          <a href="mailto:aliyedibela07@gmail.com" className="contact-card">
+          <a href="mailto:aliyedibela07@gmail.com" className="contact-card glass">
             <span className="cc-icon">✉</span><span className="cc-label">E-posta</span><span className="cc-value">aliyedibela07@gmail.com</span>
           </a>
-          <a href="https://linkedin.com/in/aliyedibela" target="_blank" rel="noreferrer" className="contact-card">
+          <a href="https://linkedin.com/in/aliyedibela" target="_blank" rel="noreferrer" className="contact-card glass">
             <span className="cc-icon">in</span><span className="cc-label">LinkedIn</span><span className="cc-value">linkedin.com/in/aliyedibela</span>
           </a>
-          <a href="https://github.com/aliyedibela" target="_blank" rel="noreferrer" className="contact-card">
+          <a href="https://github.com/aliyedibela" target="_blank" rel="noreferrer" className="contact-card glass">
             <span className="cc-icon">gh</span><span className="cc-label">GitHub</span><span className="cc-value">github.com/aliyedibela</span>
           </a>
         </div>
@@ -433,8 +466,8 @@ function Footer() {
     <footer className="footer">
       <div className="footer-line" />
       <div className="footer-inner">
-        <img src="/aylogo.png" alt="Ali Yedibela" className="footer-logo-img" />
-        <p>© 2025 Ali Yedibela — Tüm hakları saklıdır.</p>
+        <img src="/aylogonew-256.jpeg" alt="Ali Yedibela" className="footer-logo-img" />
+        <p>© {new Date().getFullYear()} Ali Yedibela — Tüm hakları saklıdır.</p>
         <p className="footer-note">Erzurum Teknik Üniversitesi</p>
       </div>
     </footer>
@@ -444,6 +477,10 @@ function Footer() {
 export default function App() {
   return (
     <>
+      <div className="bg-scene" aria-hidden="true">
+        <div className="grid-lines" />
+        <div className="orb orb1" /><div className="orb orb2" /><div className="orb orb3" /><div className="orb orb4" />
+      </div>
       <Cursor />
       <Navbar />
       <main>

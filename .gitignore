@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Flutter liquid glass reference theme (not part of the web build)
+themes/
