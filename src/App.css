@@ -71,6 +71,9 @@
 .btn-outline { color: var(--white); }
 .btn-outline:hover { background: var(--glass-tint-hover); transform: scale(1.04); }
 .btn-primary:active, .btn-outline:active { transform: scale(0.96); }
+.btn-cv { gap: 0.5rem; }
+.btn-cv > * { position: relative; z-index: 2; }
+.btn-icon { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
 .btn-sm { padding: 0.6rem 1.25rem !important; font-size: 0.84rem !important; }
 .btn-ghost { display: inline-flex; align-items: center; text-decoration: none; color: var(--gray-soft); font-size: 0.85rem; font-weight: 500; transition: color 0.2s; }
 .btn-ghost:hover { color: var(--white); }

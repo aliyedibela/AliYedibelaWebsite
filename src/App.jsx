@@ -189,6 +189,10 @@ function Hero() {
         <div className="hero-cta">
           <a href="#projeler" className="btn-primary">Projeleri Gör</a>
           <a href="#iletisim" className="btn-outline glass">İletişime Geç</a>
+          <a href="/Ali-Yedibela-CV.pdf" target="_blank" rel="noopener" className="btn-outline btn-cv glass">
+            <svg className="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6v18h12V7l-4-4Zm0 0v4h4M9 13h6M9 17h6M9 9h2" /></svg>
+            <span>CV'yi Görüntüle</span>
+          </a>
         </div>
       </div>
       <div className="hero-scroll" aria-hidden="true"><div className="scroll-line" /><span>scroll</span></div>
