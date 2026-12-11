@@ -315,12 +315,6 @@ function About() {
             <p>Erzurum Teknik Üniversitesi Bilgisayar Mühendisliği bölümünden 3.39 ortalamayla mezun oldum ve aynı üniversitede yüksek lisansıma devam ediyorum. Backend geliştirme alanında çalışıyorum. .NET ekosistemi, veritabanı yönetimi ve API tasarımı üzerine odaklanıyorum.</p>
             <p>Ölçeklenebilir ve bakımı kolay sistemler yazmak temel önceliğim.</p>
           </div>
-          <div className="about-highlights">
-            <div className="highlight-item glass"><span className="hl-icon">⬡</span><div><span className="hl-title">Backend & API</span><span className="hl-desc">.NET 8, ASP.NET Core, REST, CQRS</span></div></div>
-            <div className="highlight-item glass"><span className="hl-icon">⬡</span><div><span className="hl-title">Veritabanı</span><span className="hl-desc">SQL Server, PostgreSQL, MongoDB, Redis</span></div></div>
-            <div className="highlight-item glass"><span className="hl-icon">⬡</span><div><span className="hl-title">Mimari</span><span className="hl-desc">Clean Architecture, Microservices, MVVM</span></div></div>
-            <div className="highlight-item glass"><span className="hl-icon">⬡</span><div><span className="hl-title">Frontend & Mobil</span><span className="hl-desc">React, Next.js, Flutter, WPF</span></div></div>
-          </div>
         </div>
       </div>
     </section>

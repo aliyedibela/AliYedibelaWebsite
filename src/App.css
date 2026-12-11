@@ -142,7 +142,7 @@
 /* ---------- About ---------- */
 .about { padding: 5rem 4rem; }
 .about-inner { max-width: 1100px; margin: 0 auto; }
-.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; margin-top: 0.5rem; }
+.about-grid { max-width: 760px; margin-top: 0.5rem; }
 .about-text p { font-size: 1rem; line-height: 1.85; color: var(--gray-soft); margin-bottom: 1.1rem; }
 .about-highlights { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
 .highlight-item { display: flex; flex-direction: column; gap: 0.7rem; padding: 1.2rem 1.3rem; border-radius: 22px; transition: background 0.25s, transform 0.4s var(--spring); }
